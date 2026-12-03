@@ -90,7 +90,10 @@ exports.createDropCard = async (req, res) => {
     return res.status(400).json({ message: "Karta raqami talab qilinadi!" });
   }
 
-  const cleanCardNumber = card_number.replace(/\D/g, "");
+  const cleanCardNumber = String(card_number).replace(/\D/g, "");
+  if (!cleanCardNumber) {
+    return res.status(400).json({ message: "Karta raqami noto'g'ri!" });
+  }
   const now = new Date();
   const formattedNowStr = now.toISOString().replace("T", " ").split(".")[0]; // YYYY-MM-DD HH:MM:SS
   const finalBlockedAt = blocked_at || formattedNowStr;
@@ -132,7 +135,10 @@ exports.updateDropCard = async (req, res) => {
     return res.status(400).json({ message: "Karta raqami talab qilinadi!" });
   }
 
-  const cleanCardNumber = card_number.replace(/\D/g, "");
+  const cleanCardNumber = String(card_number).replace(/\D/g, "");
+  if (!cleanCardNumber) {
+    return res.status(400).json({ message: "Karta raqami noto'g'ri!" });
+  }
 
   try {
     const stmt = db.prepare(`
